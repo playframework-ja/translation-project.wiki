@@ -1,1 +1,2 @@
-Welcome to the playdocja wiki!
+* [[contributor guide]]
+* [[dictionary]]
