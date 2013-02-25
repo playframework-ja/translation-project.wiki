@@ -1,14 +1,12 @@
-## 日本語翻訳への貢献
+# 翻訳の流れ
 
-Playdocja (https://github.com/garbagetown/playdocja) 上で翻訳を進めています。
-
-### 翻訳の流れ
+## コミット権限がない場合
 
 未翻訳のドキュメントを翻訳する場合、ForkしてPullReqestを送ってください。
 （githubでweb上からドキュメントを編集すると自動的にFork -> PullReqestの流れになります。非常に手軽に翻訳に貢献することが可能です。）
 翻訳チームでコミットさせて頂きます。
 
-### 翻訳の流れ(コミッター)
+## コミット権限がある場合
 
 1. 翻訳されていないページを github の issue に追加する
 2. ページを翻訳したいメンバーはそのページの issue を自分にアサインする
@@ -17,35 +15,47 @@ Playdocja (https://github.com/garbagetown/playdocja) 上で翻訳を進めてい
 5. 別のメンバーがレビューをして、問題が無ければ issue をクローズする
 
 
-### 翻訳規則
+# 翻訳規則
 
-#### 原文はコメントアウトして残す
+## 原文のコメントアウト
 
-<span class="deco" style="font-style:italic;"><span class="deco" style="font-weight:bold;">
-原文</span></span>
+原文を一行ずつコメントアウトして、その次の行に翻訳文を追記してください。
+
+原文
 
     # Play 2.0 current status
 
     Play 2.0 beta is a preview of the next major version of Play framework, which integrates a brand new build system and awesome asynchronous architecture all with native Java and Scala support.
 
 
-<span class="deco" style="font-style:italic;"><span class="deco" style="font-weight:bold;">
-翻訳</span></span>
+翻訳
 
     <!--
     # Play 2.0 current status
     -->
-
     # Play 2.0 の現在のステータス
 
     <!--
     Play 2.0 beta is a preview of the next major version of Play framework, which integrates a brand new build system and awesome asynchronous architecture all with native Java and Scala support.
     -->
-    Play2.0 beta は Play framework の次のメジャーバージョンのプレビュー版です。
-    新しいビルドシステムと非同期アーキテクチャをJava,Scalaに統合します。
+    Play2.0 beta は Play framework の次のメジャーバージョンのプレビュー版です。新しいビルドシステムと非同期アーキテクチャをJava,Scalaに統合します。
+
+## 訳語の統一
+
+訳語に迷った場合は [訳語辞書](https://github.com/garbagetown/playdocja/wiki/dictionary) を参照してください。
+
+訳語辞書に探している単語が見つからない場合は自由に翻訳し、訳語辞書に追記してください。
+
+## 全角文字と半角文字
+
+可読性向上のため、全角文字と半角文字の間に半角スペースをひとつ挿入してください。
 
 
-## 英語版ドキュメントの誤り、不備について
+## 翻訳完了コメント
+
+翻訳が完了したら、先頭行に特別なコメント `<!-- translated -->` を挿入してください。
+
+# 英語版ドキュメントの誤り、不備について
 
 英語版ドキュメントの誤りや不備を発見した場合は、原則として以下の手順に従って対応してください。
 
@@ -54,4 +64,4 @@ Playdocja (https://github.com/garbagetown/playdocja) 上で翻訳を進めてい
 3. Playframework の次のリリースで当該修正が取り込まれていることを確認する
 4. 修正が取り込まれたバージョンのドキュメントを翻訳する
 
-状況に応じて上記手順が多少前後しても問題ないと考えますが、日本語版ドキュメントのみが改善され、英語版ドキュメントにフィードバックされない状況は避けてください。
+状況に応じて上記の手順が多少前後しても問題ありませんが、日本語版ドキュメントのみが改善され、英語版ドキュメントにフィードバックされない状況は避けてください。
