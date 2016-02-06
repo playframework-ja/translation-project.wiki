@@ -33,7 +33,7 @@ playframework.com はリクエストの Accept-Language ヘッダを見て表示
   - フレームワーク本体は 2.4.6 が最新
   - ドキュメントは 2.4.4 までタグが切られ、2.4.x が日々更新されている
 - 翻訳
-　- 2.2.0 まで完成
+  - 2.2.0 まで完成
   - 2.2.5, 2.2.x, 2.3.x の branch が併走している
   - 2.2.5, 2.3.5 向けの大量の issue が放置されている
     - https://github.com/playframework-ja/translation-project/issues?q=is%3Aopen+is%3Aissue+milestone%3A2.2.5
