@@ -41,7 +41,7 @@ playframework.com はリクエストの Accept-Language ヘッダを見て表示
 
 ## 今後の方針
 2.2.x, 2.3.x は中断して、2.4.x に取り組むべきだと思う。
-- 2.4 で DI の仕組みが入り、多くのユーザが移行している (要出展)
+- 2.4 で DI の仕組みが入り、多くのユーザが移行しているっぽい
   - 2.2.x, 2.3.x のドキュメントを参照するユーザは少ないはず
 - 2.5 で Akka Stream ベースになり激変する見込み
   - スムーズに移行が進むか不明瞭
@@ -61,4 +61,4 @@ git リポジトリをどのように管理すべきか考え中。
 - 参考
   - [Social Translating: Rails チュートリアルを支える継続的翻訳システム // Speaker Deck](https://speakerdeck.com/yasulab/social-translating-rails-tiyutoriaruwozhi-eruji-sok-de-fan-yi-sisutemu)
 
-さくら VPS を借りてなんらかの仕組みを構築したい気持ちはある。
+さくら VPS あたりを借りてなんらかの仕組みを構築したい気持ちはある。
