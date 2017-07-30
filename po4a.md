@@ -1,7 +1,7 @@
 po4a
 =====
 
-po4a で翻訳作業を機械化できそう。以下、virtualbox 上の trusty における作業メモ。
+po4a で翻訳作業を機械化する。以下、virtualbox 上の trusty における作業メモ。
 
 
 ```sh
