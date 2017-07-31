@@ -81,7 +81,10 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ git read-tree -m -u HEA
 ./translation-project/po/manual
 ```
 
-翻訳用ディレクトリを作成する。ここでは translation-project ディレクトリを mkdir しているが、本来は playframework-ja から clone する。
+翻訳用ディレクトリを作成する。
+- ここでは translation-project ディレクトリを mkdir しているが、本来は playframework-ja から clone する。
+- **TODO** translation-project には `documentation` ディレクトリは不要だった...
+
 ```sh 
 vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ cd ..
 
@@ -97,7 +100,10 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/manu
 vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/ -name "*.md" | sed "s/playframework\/documentation\///g" | xargs -i po4a-updatepo -f text -o markdown -M UTF-8 -m playframework/documentation/{} -p translation-project/po/{}_ja.po
 ```
 
-本来はここで翻訳作業を行う。旧バージョンの翻訳から .po をリバースして新バージョンの .po にマージしたい。
+本来はここで翻訳作業を行う。
+- 旧バージョンの翻訳から .po をリバースして新バージョンの .po にマージしたい。
+- 原文のコメントアウトが残っているため po4a-gettextize でリバースできない...
+  - **TODO** コメントアウトを除去するスクリプトを噛ませば何とかなりそう
 
 .po ファイルから翻訳文を作成する。デフォルトで 80% 以上翻訳していないとエラーになるので `-k 0` で強制的に出力。
 ```sh
