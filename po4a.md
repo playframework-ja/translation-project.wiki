@@ -103,3 +103,5 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/ -na
 ```sh
 vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/ -name "*.md" | sed "s/playframework\/documentation\///g" | xargs -i po4a-translate -f text -o markdown -M UTF-8 -k 0 -m playframework/documentation/{} -p translation-project/po/{}_ja.po -l translation-project/documentation/{}
 ```
+
+- **TODO** index.toc もコピーする必要がある
