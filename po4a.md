@@ -81,7 +81,7 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ git read-tree -m -u HEA
 ./translation-project/po/manual
 ```
 
-翻訳用ディレクトリを作成する。
+翻訳用ディレクトリを作成する。ここでは translation-project ディレクトリを mkdir しているが、本来は playframework-ja から clone する。
 ```sh 
 vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ cd ..
 
