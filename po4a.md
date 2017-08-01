@@ -35,38 +35,38 @@ Welcome to Ubuntu 14.04.5 LTS (GNU/Linux 3.13.0-125-generic x86_64)
 
 git がないのでインストールする。
 ```sh
-vagrant@vagrant-ubuntu-trusty-64:~$ which git
+~$ which git
 
-vagrant@vagrant-ubuntu-trusty-64:~$ sudo apt-get install git
+~$ sudo apt-get install git
 (snip)
-vagrant@vagrant-ubuntu-trusty-64:~$ which git
+~$ which git
 /usr/bin/git
 ```
 
 po4a も apt-get でインストールできる。
 ```sh
-vagrant@vagrant-ubuntu-trusty-64:~$ apt-cache search po4a
+~$ apt-cache search po4a
 po4a - tools for helping translation of documentation
 dl10n - Debian infrastructure and tools for localization
 sisu - documents - structuring, publishing in multiple formats and search
 
-vagrant@vagrant-ubuntu-trusty-64:~$ sudo apt-get install po4a
+~$ sudo apt-get install po4a
 (snip)
-vagrant@vagrant-ubuntu-trusty-64:~$ which po4a
+~$ which po4a
 /usr/bin/po4a
 ```
 
 play のドキュメントだけ clone する。
 ```sh
-vagrant@vagrant-ubuntu-trusty-64:~$ cd /vagrant/
+~$ cd /vagrant/
 
-vagrant@vagrant-ubuntu-trusty-64:/vagrant$ git clone https://github.com/playframework/playframework.git
+/vagrant$ git clone https://github.com/playframework/playframework.git
 (snip)
-vagrant@vagrant-ubuntu-trusty-64:/vagrant$ cd playframework/
-vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ git config core.sparsecheckout true
-vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ touch .git/info/sparse-checkout
-vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ echo documentation/manual/ > .git/info/sparse-checkout
-vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ git read-tree -m -u HEAD
+/vagrant$ cd playframework/
+/vagrant/playframework$ git config core.sparsecheckout true
+/vagrant/playframework$ touch .git/info/sparse-checkout
+/vagrant/playframework$ echo documentation/manual/ > .git/info/sparse-checkout
+/vagrant/playframework$ git read-tree -m -u HEAD
 ```
 
 以下のようなディレクトリ構成とする。
@@ -86,25 +86,42 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ git read-tree -m -u HEA
 - **TODO** translation-project には `documentation` ディレクトリは不要だった...
 
 ```sh 
-vagrant@vagrant-ubuntu-trusty-64:/vagrant/playframework$ cd ..
+/vagrant/playframework$ cd ..
 
-vagrant@vagrant-ubuntu-trusty-64:/vagrant$ mkdir translation-project
+/vagrant$ mkdir translation-project
 
-vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/manual/ -type d | sed "s/playframework\///g" | xargs -i mkdir -p translation-project/{}
+/vagrant$ find playframework/documentation/manual/ -type d | \
+> sed "s/playframework\///g" | \
+> xargs -i \
+> mkdir -p translation-project/{}
 
-vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/manual/ -type d | sed "s/playframework\/documentation\///g" | xargs -i mkdir -p translation-project/po/{}
+/vagrant$ find playframework/documentation/manual/ -type d | \
+> sed "s/playframework\/documentation\///g" | \
+> xargs -i \
+> mkdir -p translation-project/po/{}
 ```
 
 .po ファイルを作る。
 ```sh
-vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/ -name "*.md" | sed "s/playframework\/documentation\///g" | xargs -i po4a-updatepo -f text -o markdown -M UTF-8 -m playframework/documentation/{} -p translation-project/po/{}_ja.po
+/vagrant$ find playframework/documentation/ -name "*.md" | \
+> sed "s/playframework\/documentation\///g" | \
+> xargs -i \
+> po4a-updatepo -f text -o markdown -M UTF-8 \
+> -m playframework/documentation/{} \
+> -p translation-project/po/{}_ja.po
 ```
 
 本来はここで翻訳作業を行う。
 
 .po ファイルから翻訳文を作成する。デフォルトで 80% 以上翻訳していないとエラーになるので `-k 0` で強制的に出力。
 ```sh
-vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/ -name "*.md" | sed "s/playframework\/documentation\///g" | xargs -i po4a-translate -f text -o markdown -M UTF-8 -k 0 -m playframework/documentation/{} -p translation-project/po/{}_ja.po -l translation-project/documentation/{}
+/vagrant$ find playframework/documentation/ -name "*.md" | \
+> sed "s/playframework\/documentation\///g" | \
+> xargs -i \
+> po4a-translate -f text -o markdown -M UTF-8 -k 0 \
+> -m playframework/documentation/{} \
+> -p translation-project/po/{}_ja.po \
+> -l translation-project/documentation/{}
 ```
 
 - **TODO** index.toc もコピーする必要がある
