@@ -184,3 +184,13 @@ $ cat manual/Home.md | sed '/<!--/,/-->/d'
 ただし、この方法では先頭の著作権表示まで削除される。
 
 - この部分を一時的に置換して回避すればよい？
+
+`.md` ファイルは 172 個、著作権表示は 171 箇所。1 箇所作業誤りがある？
+
+```sh
+$ find manual -name "*.md" | wc -l
+172
+
+$ find manual -name "*.md" | xargs head -1 | grep "Copyright"  | wc -l
+171
+```
