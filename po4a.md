@@ -184,3 +184,50 @@ $ cat manual/Home.md | \
 
 [[一時的なモジュールディレクトリ | ModuleDirectory]]
 ```
+
+----
+## 既存の翻訳ファイルから .po を作る
+
+コメントアウト部分を除去したら、
+- `-m` 原文ファイル
+- `-l` 翻訳ファイル
+- `-p` po ファイル
+を指定して `po4a-gettextize` する。
+
+```sh
+$ po4a-gettextize -f text -o markdown -M UTF-8 \
+-m playframework/documentation/manual/working/scalaGuide/main/forms/ScalaForms.md \
+-l translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md \
+-p translation-project/po/working/scalaGuide/main/forms/ScalaForms.md_ja.po
+
+$ head -30 translation-project/po/working/scalaGuide/main/forms/ScalaForms.md_ja.po 
+# SOME DESCRIPTIVE TITLE
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2017-08-01 20:26+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Plain text
+#: playframework/documentation/manual/working/scalaGuide/main/forms/ScalaForms.md:2
+#, fuzzy, no-wrap
+msgid "<!--- Copyright (C) 2009-2015 Typesafe Inc. <http://www.typesafe.com> -->\n"
+msgstr "<!--- Copyright (C) 2009-2015 Typesafe Inc. <http://www.typesafe.com> -->\n"
+
+#. type: Title #
+#: playframework/documentation/manual/working/scalaGuide/main/forms/ScalaForms.md:2
+#, fuzzy, no-wrap
+msgid "Handling form submission"
+msgstr "フォームの送信"
+```
