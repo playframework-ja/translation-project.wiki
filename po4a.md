@@ -214,9 +214,11 @@ $ sed -i ... <ファイル名>
 ## 既存の翻訳ファイルから .po を作る
 
 コメントアウト部分を除去したら、
+
 - `-m` 原文ファイル
 - `-l` 翻訳ファイル
 - `-p` po ファイル
+
 を指定して `po4a-gettextize` する。
 
 ```sh
@@ -268,9 +270,11 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant$ po4a-updatepo -f text -o markdown -M 
 > -p translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md_ja.po
 ```
 
-次に、既存の翻訳ファイルから生成した po の内容をマージする。
-
+次に、既存の翻訳ファイルから生成した po の内容をマージする。今回は以下を参考に手動で実施。
 - [How To Merge Two PO Files Using POEdit | MarketPressThemes](http://www.marketpressthemes.com/blog/how-to-merge-two-po-files-using-poedit/)
+
+`msgmerge` コマンドでも可能？
+- [gettext - Is it possible to combine two .po translation files together? - Stack Overflow](https://stackoverflow.com/questions/1561897/is-it-possible-to-combine-two-po-translation-files-together/14581317#14581317)
 
 ```sh
 $ grep -A 7 fuzzy translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md_ja.po | tail -15
