@@ -256,3 +256,53 @@ msgstr "<!--- Copyright (C) 2009-2015 Typesafe Inc. <http://www.typesafe.com> --
 msgid "Handling form submission"
 msgstr "フォームの送信"
 ```
+
+----
+## 既存の翻訳ファイルから生成した po の内容で翻訳ファイルを作る
+
+まず翻訳対象ファイルの po ファイルを作る。
+
+```sh
+vagrant@vagrant-ubuntu-trusty-64:/vagrant$ po4a-updatepo -f text -o markdown -M UTF-8 \
+> -m playframework/documentation/manual/scalaGuide/main/forms/ScalaForms.md \
+> -p translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md_ja.po
+```
+
+次に、既存の翻訳ファイルから生成した po の内容をマージする。
+
+- [How To Merge Two PO Files Using POEdit | MarketPressThemes](http://www.marketpressthemes.com/blog/how-to-merge-two-po-files-using-poedit/)
+
+```sh
+$ grep -A 7 fuzzy translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md_ja.po | tail -15
+"Or you can define a default mapping on the number using [`Forms.default`]"
+"(api/scala/play/api/data/Forms$.html):"
+msgstr ""
+"あるいは、[`Forms.default`](api/scala/play/api/data/Forms$.html) を使って番号"
+"にデフォルトのマッピングを定義することもできます。"
+
+--
+#, fuzzy
+msgid ""
+"If you want a form to have a static value for a field, use [`Forms.ignored`]"
+"(api/scala/play/api/data/Forms$.html):"
+msgstr ""
+"フォームにフィールドの静的な値を持たせたい場合は、[`Forms.ignored`](api/"
+"scala/play/api/data/Forms$.html) を使います。"
+```
+
+ここで fuzzy を取り除く必要がある。
+- poeditor で ⌘U で取れるが手作業はつらいので置換したい
+- no-wrap が混ざっているパターンも考慮する
+- msgattrib で取れる？
+	- [translation - Removing all fuzzy entries of a PO file - Stack Overflow](https://stackoverflow.com/questions/7372414/removing-all-fuzzy-entries-of-a-po-file)
+
+最後に、既存の翻訳から生成した po ファイルの内容で翻訳ファルを生成する。
+
+```sh
+/vagrant$ po4a-translate -f text -o markdown -M UTF-8 -k 0 \
+> -m playframework/documentation/manual/scalaGuide/main/forms/ScalaForms.md \
+> -p translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md_ja.po \
+> -l translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md
+```
+
+が、うまくいかない・・・？あれ・・・？
