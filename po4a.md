@@ -101,9 +101,6 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/ -na
 ```
 
 本来はここで翻訳作業を行う。
-- 旧バージョンの翻訳から .po をリバースして新バージョンの .po にマージしたい。
-- 原文のコメントアウトが残っているため po4a-gettextize でリバースできない...
-  - **TODO** コメントアウトを除去するスクリプトを噛ませば何とかなりそう
 
 .po ファイルから翻訳文を作成する。デフォルトで 80% 以上翻訳していないとエラーになるので `-k 0` で強制的に出力。
 ```sh
@@ -111,3 +108,79 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant$ find playframework/documentation/ -na
 ```
 
 - **TODO** index.toc もコピーする必要がある
+
+
+----
+## 翻訳ファイルからのコメントアウト除去
+
+- 旧バージョンの翻訳から .po をリバースして新バージョンの .po にマージしたい
+- 原文のコメントアウトが残っているため po4a-gettextize でリバースできない
+- このため、翻訳ファイルからコメントアウト部分を除去する必要がある。
+
+以下、翻訳ファイルの例。
+
+```sh
+$ cat manual/Home.md
+<!--- Copyright (C) 2009-2015 Typesafe Inc. <http://www.typesafe.com> -->
+<!--
+# Play %PLAY_VERSION% documentation
+-->
+# Play %PLAY_VERSION% ドキュメント
+
+<!--
+> Play is a high-productivity Java and Scala web application framework that integrates the components and APIs you need for modern web application development.
+>
+> Play is based on a lightweight, stateless, web-friendly architecture and features predictable and minimal resource consumption (CPU, memory, threads) for highly-scalable applications thanks to its reactive model, based on Iteratee IO.
+-->
+>Play は、現代の web アプリケーション開発に必要なコンポーネント及び API を統合した生産性の高い Java と Scala の web アプリケーションフレームワークです。
+>
+> Play の特徴は、ライトウェイト、ステートレス、web フレンドリーなアーキテクチャであること、機能予測のしやすさです。また、Iteratee IO をベースにしたリアクティブモデルのおかげで、スケーラブルなアプリケーションでも CPU、メモリ、スレッドなどのリソース消費が最小限になっています。
+
+<!--
+- [[What's new in Play 2.4?|Highlights24]] / [[Play 2.4 Migration Guide|Migration24]]
+- [[What's new in Play 2.3?|Highlights23]] / [[Play 2.3 Migration Guide|Migration23]]
+- [[What's new in Play 2.2?|Highlights22]] / [[Play 2.2 Migration Guide|Migration22]]
+- [[What's new in Play 2.1?|Highlights21]] / [[Play 2.1 Migration Guide|Migration21]]
+-->
+- [[Play 2.4 の変更点|Highlights24]] / [[Play 2.4 移行ガイド|Migration24]]
+- [[Play 2.3 の変更点|Highlights23]] / [[Play 2.3 移行ガイド|Migration23]]
+- [[Play 2.2 の変更点|Highlights22]] / [[Play 2.2 移行ガイド|Migration22]]
+- [[Play 2.1 の変更点|Highlights21]] / [[Play 2.1 移行ガイド|Migration21]]
+
+
+@toc@
+
+## モジュールとプラグイン
+
+<!--
+[[Temporary modules directory|ModuleDirectory]]
+-->
+[[一時的なモジュールディレクトリ | ModuleDirectory]]
+```
+
+単にコメントアウト部分を除去するだけであれば、sed で実現できる。
+
+```sh
+$ cat manual/Home.md | sed '/<!--/,/-->/d'
+# Play %PLAY_VERSION% ドキュメント
+
+>Play は、現代の web アプリケーション開発に必要なコンポーネント及び API を統合した生産性の高い Java と Scala の web アプリケーションフレームワークです。
+>
+> Play の特徴は、ライトウェイト、ステートレス、web フレンドリーなアーキテクチャであること、機能予測のしやすさです。また、Iteratee IO をベースにしたリアクティブモデルのおかげで、スケーラブルなアプリケーションでも CPU、メモリ、スレッドなどのリソース消費が最小限になっています。
+
+- [[Play 2.4 の変更点|Highlights24]] / [[Play 2.4 移行ガイド|Migration24]]
+- [[Play 2.3 の変更点|Highlights23]] / [[Play 2.3 移行ガイド|Migration23]]
+- [[Play 2.2 の変更点|Highlights22]] / [[Play 2.2 移行ガイド|Migration22]]
+- [[Play 2.1 の変更点|Highlights21]] / [[Play 2.1 移行ガイド|Migration21]]
+
+
+@toc@
+
+## モジュールとプラグイン
+
+[[一時的なモジュールディレクトリ | ModuleDirectory]]
+```
+
+ただし、この方法では先頭の著作権表示まで削除される。
+
+- この部分を一時的に置換して回避すればよい？
