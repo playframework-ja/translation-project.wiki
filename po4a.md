@@ -158,10 +158,14 @@ $ cat manual/Home.md
 [[一時的なモジュールディレクトリ | ModuleDirectory]]
 ```
 
-単にコメントアウト部分を除去するだけであれば、sed で実現できる。
+`<!---` (ハイフンが三つ) で始まる著作権コメントまで消さないよう一旦置換してからその他のコメント部分を削除し、最後に著作権コメントの置換部分を戻す。
 
 ```sh
-$ cat manual/Home.md | sed '/<!--/,/-->/d'
+$ cat manual/Home.md | \
+> sed 's/<!---/!!---/' | \
+> sed '/<!--/,/-->/d' | \
+> sed 's/!!---/<!---/'
+<!--- Copyright (C) 2009-2015 Typesafe Inc. <http://www.typesafe.com> -->
 # Play %PLAY_VERSION% ドキュメント
 
 >Play は、現代の web アプリケーション開発に必要なコンポーネント及び API を統合した生産性の高い Java と Scala の web アプリケーションフレームワークです。
@@ -179,18 +183,4 @@ $ cat manual/Home.md | sed '/<!--/,/-->/d'
 ## モジュールとプラグイン
 
 [[一時的なモジュールディレクトリ | ModuleDirectory]]
-```
-
-ただし、この方法では先頭の著作権表示まで削除される。
-
-- この部分を一時的に置換して回避すればよい？
-
-`.md` ファイルは 172 個、著作権表示は 171 箇所。1 箇所作業誤りがある？
-
-```sh
-$ find manual -name "*.md" | wc -l
-172
-
-$ find manual -name "*.md" | xargs head -1 | grep "Copyright"  | wc -l
-171
 ```
