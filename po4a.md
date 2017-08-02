@@ -313,10 +313,38 @@ $ msgattrib --clear-fuzzy -o ScalaForms.md_ja.po.new ScalaForms.md_ja.po.new
 最後に、既存の翻訳から生成した po ファイルの内容で翻訳ファルを生成する。
 
 ```sh
-/vagrant$ po4a-translate -f text -o markdown -M UTF-8 -k 0 \
+$ po4a-translate -f text -o markdown -M UTF-8 -k 0 \
 > -m playframework/documentation/manual/scalaGuide/main/forms/ScalaForms.md \
-> -p translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md_ja.po \
-> -l translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md
+> -p translation-project/manual/scalaGuide/main/forms/ScalaForms.md_ja.po \
+> -l translation-project/manual/scalaGuide/main/forms/ScalaForms.md
 ```
 
-が、うまくいかない・・・？あれ・・・？
+できた。
+```sh
+$ head -10 translation-project/manual/scalaGuide/main/forms/ScalaForms.md
+<!--- Copyright (C) 2009-2015 Typesafe Inc. <http://www.typesafe.com> -->
+# フォームの送信
+
+## 概要
+
+フォームの処理と送信は、Web アプリケーションの重要な構成要素のひとつです。 Play
+には、シンプルなフォーム処理を扱いやすく、そして複雑なフォーム処理を扱うことのできる機能が搭載されています。
+
+Play のフォーム処理アプローチは、データをバインドするという概念に基づいています。POST リクエストからデータを受け取ると、Play
+はフォーマットされた値を探し、それらを [`Form`](api/scala/play/api/data/Form.html)
+```
+
+が、原文では一行の文章が複数行に改行される点は解消したい。
+```sh
+$ head -10 playframework/documentation/manual/scalaGuide/main/forms/ScalaForms.md
+<!--- Copyright (C) 2009-2013 Typesafe Inc. <http://www.typesafe.com> -->
+# Handling form submission
+
+## Overview
+
+Form handling and submission is an important part of any web application.  Play comes with features that make handling simple forms easy and complex forms possible.
+
+Play's form handling approach is based around the concept of binding data.  When data comes in from a POST request, Play will look for formatted values and bind them to a [`Form`](api/scala/index.html#play.api.data.Form) object.  From there, Play can use the bound form to value a case class with data, call custom validations, and so on.
+
+Typically forms are used directly from a `Controller` instance.  However, [`Form`](api/scala/index.html#play.api.data.Form) definitions do not have to match up exactly with case classes or models: they are purely for handling input and it is reasonable to use a distinct `Form` for a distinct POST.
+```
