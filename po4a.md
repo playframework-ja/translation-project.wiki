@@ -270,13 +270,18 @@ vagrant@vagrant-ubuntu-trusty-64:/vagrant$ po4a-updatepo -f text -o markdown -M 
 > -p translation-project/manual/working/scalaGuide/main/forms/ScalaForms.md_ja.po
 ```
 
-次に、既存の翻訳ファイルから生成した po の内容をマージする。今回は以下を参考に手動で実施。
+次に、既存の翻訳ファイルから生成した po の内容をマージする。
+
+POEdit を使って手動で実施するか、
 - [How To Merge Two PO Files Using POEdit | MarketPressThemes](http://www.marketpressthemes.com/blog/how-to-merge-two-po-files-using-poedit/)
 
-`msgmerge` コマンドでも可能
+`msgmerge` コマンドで実施する。
 - [gettext - Is it possible to combine two .po translation files together? - Stack Overflow](https://stackoverflow.com/questions/1561897/is-it-possible-to-combine-two-po-translation-files-together/14581317#14581317)
 ```sh
-$ msgmerge ScalaForms.md_ja.po translation-project/manual/scalaGuide/main/forms/ScalaForms.md_ja.po -o translation-project/manual/scalaGuide/main/forms/ScalaForms.md_ja.po.new
+$ msgmerge \
+> ScalaForms.md_ja.po \
+> translation-project/manual/scalaGuide/main/forms/ScalaForms.md_ja.po \
+> -o translation-project/manual/scalaGuide/main/forms/ScalaForms.md_ja.po.new
 ...................................................................... done.
 ```
 
