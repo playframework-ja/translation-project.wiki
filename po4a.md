@@ -304,11 +304,11 @@ msgstr ""
 "scala/play/api/data/Forms$.html) を使います。"
 ```
 
-ここで fuzzy を取り除く必要がある。
-- poeditor で ⌘U で取れるが手作業はつらいので置換したい
-- no-wrap が混ざっているパターンも考慮する
-- msgattrib で取れる？
-	- [translation - Removing all fuzzy entries of a PO file - Stack Overflow](https://stackoverflow.com/questions/7372414/removing-all-fuzzy-entries-of-a-po-file)
+`msgattrib` で fuzzy マークを取り除く。
+- [translation - Removing all fuzzy entries of a PO file - Stack Overflow](https://stackoverflow.com/questions/7372414/removing-all-fuzzy-entries-of-a-po-file/28635512#28635512)
+```sh
+$ msgattrib --clear-fuzzy -o ScalaForms.md_ja.po.new ScalaForms.md_ja.po.new
+```
 
 最後に、既存の翻訳から生成した po ファイルの内容で翻訳ファルを生成する。
 
